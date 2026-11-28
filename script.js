@@ -26,8 +26,8 @@ const SETTINGS = {
    ║  reward  : { title, text, image?, voucher? }                     ║
    ║             image   → z. B. 'images/tag2.jpg' (fehlt das Bild,   ║
    ║                        wird es einfach ausgeblendet)              ║
-   ║             voucher → { title, detail }  (wird als Gutschein-     ║
-   ║                        Ticket angezeigt)                          ║
+   ║             voucher → { title, detail, label? }  (Ticket;         ║
+   ║                        label z. B. 'Deine Mission')               ║
    ║                                                                  ║
    ║  Spiel-Typen: catch, memory, quiz, tictactoe, scramble, tap,     ║
    ║  simon, slider, wordguess, dodge, oddone, order, whack,          ║
@@ -48,9 +48,9 @@ const DAYS = [
     intro: 'Finde alle Pärchen! Tippe zwei Karten an – passen sie zusammen, bleiben sie offen.',
     game: { type: 'memory', symbols: ['❄️', '⛄', '🧤', '☕', '🎿', '🦌'], cols: 4 },
     reward: {
-      title: 'Zeit für Erinnerungen 📸',
-      text: 'Mir ist aufgefallen: Wir haben noch kein einziges Foto zusammen! Das holen wir nach, sobald wir uns wiedersehen.',
-      voucher: { title: 'Unser erstes Foto-Date 📸', detail: 'Einlösbar beim nächsten Wiedersehen: ein Ausflug zu zweit – und wir machen gaaanz viele Bilder von uns.' },
+      title: 'Ein kleines Geheimnis 🤫',
+      text: 'Ich denke viel öfter an dich, als du glaubst. Zum Beispiel genau jetzt.',
+      voucher: { label: 'Deine Mission', title: 'Kakao-Moment ☕', detail: 'Mach dir heute einen heißen Kakao mit Sahne, kuschel dich in eine Decke und genieß ihn ganz in Ruhe. Das ist ein Befehl! 😌' },
     },
   },
   {
@@ -68,7 +68,7 @@ const DAYS = [
     reward: {
       title: 'Klug UND wunderschön',
       text: 'Du hast es echt drauf! Als Belohnung gibt’s:',
-      voucher: { title: 'Ein Koch-Date per Video 👩‍🍳', detail: 'Wir kochen am selben Abend dasselbe Rezept – jeder in seiner Küche, aber zusammen am Bildschirm.' },
+      voucher: { title: 'Ein Wunsch frei 🌟', detail: 'Du darfst dir eine Sache von mir wünschen – egal was (na ja, fast 😏).' },
     },
   },
   {
@@ -86,8 +86,8 @@ const DAYS = [
     game: { type: 'scramble', word: 'KUSCHELN', hint: 'Das machen wir an kalten Abenden am allerliebsten.' },
     reward: {
       title: 'Richtig geraten 🥰',
-      text: 'Das Kuscheln hebe ich mir fürs nächste Wiedersehen auf – bis dahin gibt’s:',
-      voucher: { title: 'Ein Film-Abend per Video 🎬', detail: 'Du suchst den Film aus, wir drücken gleichzeitig auf Play. Decke & Snacks nicht vergessen!' },
+      text: 'Kuscheln ist gerade etwas schwierig – deshalb bekommst du einen Ersatz:',
+      voucher: { label: 'Deine Mission', title: 'Kuschel-Abend deluxe 🛋️', detail: 'Decke, Tee, Kerzen und deine Lieblingsserie. Stell dir einfach vor, ich sitz daneben und klau dir die Snacks.' },
     },
   },
   {
@@ -105,7 +105,8 @@ const DAYS = [
     game: { type: 'simon', rounds: 5, lives: 2 },
     reward: {
       title: 'Du triffst jeden Ton',
-      text: 'Du bist die schönste Melodie in meinem Leben. 🎶\nHeute Abend hören wir zusammen unser Lied am Telefon – und tanzen jeder in seinem Zimmer. 💃',
+      text: 'Du bist die schönste Melodie in meinem Leben. 🎶',
+      voucher: { label: 'Deine Mission', title: 'Tanz-Alarm 💃', detail: 'Dreh heute dein Lieblingslied richtig laut auf und tanz durchs Zimmer, als würde keiner zuschauen.' },
     },
   },
   {
@@ -134,6 +135,7 @@ const DAYS = [
     reward: {
       title: 'Sicher angekommen',
       text: 'Mit dir würde ich jede Schlittenfahrt wagen – egal wie steil der Berg ist. 🛷',
+      voucher: { label: 'Deine Mission', title: 'Lach-Mission 😂', detail: 'Schau dir heute lustige Videos an, bis du laut lachen musst. Dein Lachen ist nämlich das Schönste, was es gibt.' },
     },
   },
   {
@@ -164,7 +166,7 @@ const DAYS = [
     reward: {
       title: 'Rentier-Profi',
       text: 'Für so viel Einsatz hast du dir das hier verdient:',
-      voucher: { title: 'Frühstücks-Videocall 🥐', detail: 'Wir frühstücken zusammen am Bildschirm – mit Kaffee/Kakao, Schlafanzug und verwuschelten Haaren.' },
+      voucher: { label: 'Deine Mission', title: 'Ausschlafen deluxe 🥐', detail: 'Gönn dir am Wochenende ein richtig gemütliches Frühstück im Bett – mit allem, worauf du Lust hast.' },
     },
   },
   {
@@ -174,6 +176,7 @@ const DAYS = [
     reward: {
       title: 'Halbzeit! 🎉',
       text: 'Schon mehr als die Hälfte geschafft. Und ich bin jeden einzelnen Tag ein bisschen verliebter in dich.',
+      voucher: { title: 'Halbzeit-Naschen 🍫', detail: 'Kauf dir heute deine Lieblingssüßigkeit – die geht auf mich! Schick mir einfach den Kassenbon. 😄' },
     },
   },
   {
@@ -192,7 +195,7 @@ const DAYS = [
     reward: {
       title: 'Hoch hinaus!',
       text: 'So ein stabiler Turm – fast so stabil wie wir zwei. Dafür gibt’s:',
-      voucher: { title: 'Plätzchen backen per Video 🍪', detail: 'Wir backen am selben Nachmittag dasselbe Rezept – wer die schönsten Plätzchen hat, gewinnt.' },
+      voucher: { label: 'Deine Mission', title: 'Naschen erlaubt 🍪', detail: 'Heute darfst du so viele Plätzchen essen, wie du willst. Kalorien zählen im Advent nicht – wissenschaftlich bewiesen.' },
     },
   },
   {
@@ -219,6 +222,7 @@ const DAYS = [
     reward: {
       title: 'Abgehoben!',
       text: 'Mit dir fühlt sich jeder Tag an wie fliegen. 🦌✨',
+      voucher: { label: 'Deine Mission', title: 'Himmels-Mission 🌠', detail: 'Schau heute Abend kurz aus dem Fenster in den Himmel. Irgendwo da oben schickt dir gerade jemand einen Kuss.' },
     },
   },
   {
@@ -228,7 +232,7 @@ const DAYS = [
     reward: {
       title: 'Lecker!',
       text: 'Weil du so schlau bist:',
-      voucher: { title: 'Ein Punsch-Abend per Video ☕', detail: 'Jeder mit Glühwein oder Kinderpunsch, Lichterkette an und stundenlang quatschen.' },
+      voucher: { label: 'Deine Mission', title: 'Punsch & Lichterglanz ✨', detail: 'Mach dir einen Glühwein oder Kinderpunsch, schalte die Lichterkette an und lass es dir richtig gut gehen.' },
     },
   },
   {
@@ -238,6 +242,7 @@ const DAYS = [
     reward: {
       title: 'Mein schönster Stern',
       text: 'Du hast alle Sterne gefangen – dabei bist du der hellste von allen. 🌟',
+      voucher: { label: 'Deine Mission', title: 'Spiegel-Mission 🪞', detail: 'Stell dich vor den Spiegel und sag laut: „Ich bin wunderschön.“ Stimmt nämlich.' },
     },
   },
   {
@@ -256,7 +261,7 @@ const DAYS = [
     reward: {
       title: 'Schneeflöckchen',
       text: 'Jede Schneeflocke ist einzigartig – genau wie du.',
-      voucher: { title: 'Telefon-Spaziergang ❄️', detail: 'Wir gehen gleichzeitig raus in die Kälte und telefonieren dabei – fast als würden wir nebeneinander laufen.' },
+      voucher: { label: 'Deine Mission', title: 'Schneeflocken-Spaziergang ❄️', detail: 'Dreh heute eine kleine Runde an der frischen Luft. Die schönste Schneeflocke (oder der schönste Regentropfen 😅) ist von mir.' },
     },
   },
   {
@@ -1364,7 +1369,7 @@ function showReward(cfg, fresh) {
     box.append(img);
   }
   if (r.text) box.append(h('p', { class: 'reward-text', text: r.text }));
-  if (r.voucher) box.append(h('div', { class: 'voucher' }, h('span', { class: 'voucher-label', text: 'Gutschein' }), h('strong', { text: r.voucher.title }), r.voucher.detail ? h('small', { text: r.voucher.detail }) : null));
+  if (r.voucher) box.append(h('div', { class: 'voucher' }, h('span', { class: 'voucher-label', text: r.voucher.label || 'Gutschein' }), h('strong', { text: r.voucher.title }), r.voucher.detail ? h('small', { text: r.voucher.detail }) : null));
   box.append(h('p', { class: 'signature', text: `— ${SETTINGS.from}` }));
   const replay = h('button', { class: 'btn ghost', type: 'button', text: '🔁 Nochmal spielen' });
   replay.addEventListener('click', startGame);
