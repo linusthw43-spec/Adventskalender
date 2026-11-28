@@ -8,6 +8,7 @@ const SETTINGS = {
   from: 'Dein Liebster',          // ← deine Unterschrift unter jeder Botschaft
   year: 2026,                     // ← Jahr des Kalenders (für die Datums-Sperre)
   intro:
+    'Auch wenn uns gerade viele Kilometer trennen, sollst du jeden Tag im Advent ein Stückchen von mir bei dir haben. ' +
     'Ich habe dir 24 kleine Türchen gebaut – hinter jedem wartet ein Mini-Spiel. ' +
     'Gewinnst du, schaltest du eine Botschaft, ein Foto oder einen Gutschein von mir frei. ' +
     'Jeden Tag darfst du ein neues öffnen. Viel Spaß, ich hab dich lieb! ❤️',
@@ -48,8 +49,8 @@ const DAYS = [
     game: { type: 'memory', symbols: ['❄️', '⛄', '🧤', '☕', '🎿', '🦌'], cols: 4 },
     reward: {
       title: 'Zeit für Erinnerungen 📸',
-      text: 'Mir ist aufgefallen: Wir haben noch fast keine Fotos zusammen! Das ändern wir jetzt.',
-      voucher: { title: 'Unser erstes Foto-Date 📸', detail: 'Ein schöner Ausflug zu zweit – und wir machen gaaanz viele Bilder von uns.' },
+      text: 'Mir ist aufgefallen: Wir haben noch kein einziges Foto zusammen! Das holen wir nach, sobald wir uns wiedersehen.',
+      voucher: { title: 'Unser erstes Foto-Date 📸', detail: 'Einlösbar beim nächsten Wiedersehen: ein Ausflug zu zweit – und wir machen gaaanz viele Bilder von uns.' },
     },
   },
   {
@@ -67,7 +68,7 @@ const DAYS = [
     reward: {
       title: 'Klug UND wunderschön',
       text: 'Du hast es echt drauf! Als Belohnung gibt’s:',
-      voucher: { title: 'Ein Weihnachtsmarkt-Date 🎪', detail: 'Glühwein, gebrannte Mandeln & Händchenhalten – alles geht auf mich.' },
+      voucher: { title: 'Ein Koch-Date per Video 👩‍🍳', detail: 'Wir kochen am selben Abend dasselbe Rezept – jeder in seiner Küche, aber zusammen am Bildschirm.' },
     },
   },
   {
@@ -85,8 +86,8 @@ const DAYS = [
     game: { type: 'scramble', word: 'KUSCHELN', hint: 'Das machen wir an kalten Abenden am allerliebsten.' },
     reward: {
       title: 'Richtig geraten 🥰',
-      text: 'Und weil das so wichtig ist, bekommst du ihn ganz offiziell:',
-      voucher: { title: 'Ein Kuschel-Abend deluxe', detail: 'Decke, Tee, Kerzen & ein Film deiner Wahl – ich beschwere mich nicht.' },
+      text: 'Das Kuscheln hebe ich mir fürs nächste Wiedersehen auf – bis dahin gibt’s:',
+      voucher: { title: 'Ein Film-Abend per Video 🎬', detail: 'Du suchst den Film aus, wir drücken gleichzeitig auf Play. Decke & Snacks nicht vergessen!' },
     },
   },
   {
@@ -95,7 +96,7 @@ const DAYS = [
     game: { type: 'tap', item: '🍫', goal: 18, time: 15, life: 1200, interval: 380 },
     reward: {
       title: 'Frohen Nikolaus!',
-      text: 'Süßer als jede Nikolaus-Schokolade bist nur du. 🍫\nSchau doch mal in deine Schuhe … 😉',
+      text: 'Süßer als jede Nikolaus-Schokolade bist nur du. 🍫\nIch würde dir so gern was in die Schuhe stecken – stell dir einfach vor, da liegt ganz viel Liebe von mir drin. 😉',
     },
   },
   {
@@ -104,7 +105,7 @@ const DAYS = [
     game: { type: 'simon', rounds: 5, lives: 2 },
     reward: {
       title: 'Du triffst jeden Ton',
-      text: 'Du bist die schönste Melodie in meinem Leben. 🎶\nHeute Abend: unser Lied – und ein Tanz im Wohnzimmer?',
+      text: 'Du bist die schönste Melodie in meinem Leben. 🎶\nHeute Abend hören wir zusammen unser Lied am Telefon – und tanzen jeder in seinem Zimmer. 💃',
     },
   },
   {
@@ -122,8 +123,8 @@ const DAYS = [
     game: { type: 'wordguess', word: 'MISTELZWEIG', hint: 'Darunter wird geküsst 💋', maxMistakes: 6 },
     reward: {
       title: 'Kussalarm!',
-      text: 'Ab heute brauchen wir keinen Zweig mehr als Ausrede:',
-      voucher: { title: '10 Küsse 💋', detail: 'Einlösbar jederzeit und überall – auch ohne Mistelzweig.' },
+      text: 'Die sammle ich schon mal für dich, bis wir uns wiedersehen:',
+      voucher: { title: '10 Küsse 💋', detail: 'Einlösbar beim nächsten Wiedersehen – auch ohne Mistelzweig. Ich zähle mit!' },
     },
   },
   {
@@ -149,7 +150,7 @@ const DAYS = [
     intro: 'Tippe unsere gemeinsamen Momente in der richtigen Reihenfolge an – vom ersten bis zum neuesten.',
     game: {
       type: 'order',
-      items: ['Wir lernen uns kennen 👀', 'Unser erstes Date ☕', 'Unser erster Kuss 💋', 'Das erste „Ich liebe dich“ 💞', 'Unsere Adventszeit zusammen 🎄'],
+      items: ['Wir lernen uns kennen 👀', 'Unser erstes Telefonat 📞', 'Das erste „Ich liebe dich“ 💞', 'Unsere erste Adventszeit zusammen 🎄', 'Unser nächstes Wiedersehen ✈️'],
     },
     reward: {
       title: 'Und das ist erst der Anfang',
@@ -163,7 +164,7 @@ const DAYS = [
     reward: {
       title: 'Rentier-Profi',
       text: 'Für so viel Einsatz hast du dir das hier verdient:',
-      voucher: { title: 'Frühstück ans Bett 🥐', detail: 'Mit Kaffee/Kakao, frischen Brötchen und ganz viel Ausschlafen.' },
+      voucher: { title: 'Frühstücks-Videocall 🥐', detail: 'Wir frühstücken zusammen am Bildschirm – mit Kaffee/Kakao, Schlafanzug und verwuschelten Haaren.' },
     },
   },
   {
@@ -191,7 +192,7 @@ const DAYS = [
     reward: {
       title: 'Hoch hinaus!',
       text: 'So ein stabiler Turm – fast so stabil wie wir zwei. Dafür gibt’s:',
-      voucher: { title: 'Plätzchen-Back-Nachmittag 🍪', detail: 'Ich besorge alle Zutaten, du darfst den Teig naschen.' },
+      voucher: { title: 'Plätzchen backen per Video 🍪', detail: 'Wir backen am selben Nachmittag dasselbe Rezept – wer die schönsten Plätzchen hat, gewinnt.' },
     },
   },
   {
@@ -203,7 +204,7 @@ const DAYS = [
       questions: [
         { q: 'Wer ist für mich der schönste Mensch der Welt?', options: ['Du 😍', 'Du, ganz klar 💖', 'Natürlich du 🥰', 'Wer sonst als du? 😘'], answer: 'any' },
         { q: 'Wie sehr hab ich dich lieb?', options: ['Ein bisschen', 'Geht so', 'Bis zum Mond und zurück 🌙', 'Unendlich und ein Stückchen mehr ♾️'], answer: [2, 3] },
-        { q: 'Was mache ich am liebsten mit dir?', options: ['Kuscheln', 'Lachen', 'Essen gehen', 'Einfach alles 💕'], answer: 3 },
+        { q: 'Was mache ich am liebsten mit dir?', options: ['Stundenlang telefonieren', 'Lachen', 'Quatsch erzählen', 'Einfach alles 💕'], answer: 3 },
       ],
     },
     reward: {
@@ -227,7 +228,7 @@ const DAYS = [
     reward: {
       title: 'Lecker!',
       text: 'Weil du so schlau bist:',
-      voucher: { title: 'Ein gemütlicher Punsch-Abend', detail: 'Selbstgemachter Glühwein oder Kinderpunsch, Zimtsterne & Lichterketten.' },
+      voucher: { title: 'Ein Punsch-Abend per Video ☕', detail: 'Jeder mit Glühwein oder Kinderpunsch, Lichterkette an und stundenlang quatschen.' },
     },
   },
   {
@@ -255,7 +256,7 @@ const DAYS = [
     reward: {
       title: 'Schneeflöckchen',
       text: 'Jede Schneeflocke ist einzigartig – genau wie du.',
-      voucher: { title: 'Winterspaziergang ☕', detail: 'Mit heißer Schokolade zum Mitnehmen und kalten Nasen.' },
+      voucher: { title: 'Telefon-Spaziergang ❄️', detail: 'Wir gehen gleichzeitig raus in die Kälte und telefonieren dabei – fast als würden wir nebeneinander laufen.' },
     },
   },
   {
@@ -264,7 +265,7 @@ const DAYS = [
     game: { type: 'wordguess', word: 'KERZENSCHEIN', hint: 'Macht jeden Winterabend gemütlich ✨', maxMistakes: 6 },
     reward: {
       title: 'Morgen ist es so weit …',
-      text: 'Noch einmal schlafen! Ich kann es kaum erwarten, Weihnachten mit dir zu feiern. 🎄',
+      text: 'Noch einmal schlafen! Auch wenn uns gerade viele Kilometer trennen – an Weihnachten bin ich mit meinen Gedanken ganz bei dir. 🎄',
     },
   },
   {
@@ -273,8 +274,8 @@ const DAYS = [
     game: { type: 'pump', time: 12, perTap: 7, drain: 10 },
     reward: {
       title: 'Frohe Weihnachten, mein Herz 🎄',
-      text: '24 Türchen sind geschafft – aber meine Liebe zu dir hat kein letztes Türchen.\nDanke für jedes Lachen, jede Umarmung und jeden Moment mit dir. Du bist mein schönstes Geschenk.',
-      voucher: { title: 'Dein Weihnachtsgeschenk 🎁', detail: 'Schau mal unter den Baum …' },
+      text: '24 Türchen sind geschafft – aber meine Liebe zu dir hat kein letztes Türchen.\nKein Weg ist mir zu weit für dich. Danke für jedes Lachen, jedes Telefonat und jede Nachricht. Du bist mein schönstes Geschenk.',
+      voucher: { title: 'Unser Wiedersehen ✈️', detail: 'Der allerwichtigste Gutschein: ganz viele Umarmungen, Küsse und endlich unser erstes gemeinsames Foto.' },
     },
   },
 ];
