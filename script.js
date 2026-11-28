@@ -47,9 +47,9 @@ const DAYS = [
     intro: 'Finde alle Pärchen! Tippe zwei Karten an – passen sie zusammen, bleiben sie offen.',
     game: { type: 'memory', symbols: ['❄️', '⛄', '🧤', '☕', '🎿', '🦌'], cols: 4 },
     reward: {
-      title: 'Weißt du noch?',
-      text: 'Einer meiner liebsten Momente mit dir. Ich könnte mir dieses Bild stundenlang anschauen. 📸',
-      image: 'images/tag2.jpg',
+      title: 'Zeit für Erinnerungen 📸',
+      text: 'Mir ist aufgefallen: Wir haben noch fast keine Fotos zusammen! Das ändern wir jetzt.',
+      voucher: { title: 'Unser erstes Foto-Date 📸', detail: 'Ein schöner Ausflug zu zweit – und wir machen gaaanz viele Bilder von uns.' },
     },
   },
   {
@@ -114,7 +114,6 @@ const DAYS = [
     reward: {
       title: 'Wir zwei passen zusammen',
       text: 'Wie zwei Puzzleteile – das wusste ich vom ersten Moment an. 🧩',
-      image: 'images/tag8.jpg',
     },
   },
   {
@@ -155,7 +154,6 @@ const DAYS = [
     reward: {
       title: 'Und das ist erst der Anfang',
       text: 'Jedes Kapitel mit dir ist schöner als das davor. Ich freu mich auf alle, die noch kommen. 📖',
-      image: 'images/tag12.jpg',
     },
   },
   {
@@ -239,7 +237,6 @@ const DAYS = [
     reward: {
       title: 'Mein schönster Stern',
       text: 'Du hast alle Sterne gefangen – dabei bist du der hellste von allen. 🌟',
-      image: 'images/tag20.jpg',
     },
   },
   {
@@ -277,7 +274,6 @@ const DAYS = [
     reward: {
       title: 'Frohe Weihnachten, mein Herz 🎄',
       text: '24 Türchen sind geschafft – aber meine Liebe zu dir hat kein letztes Türchen.\nDanke für jedes Lachen, jede Umarmung und jeden Moment mit dir. Du bist mein schönstes Geschenk.',
-      image: 'images/tag24.jpg',
       voucher: { title: 'Dein Weihnachtsgeschenk 🎁', detail: 'Schau mal unter den Baum …' },
     },
   },

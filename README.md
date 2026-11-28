@@ -31,7 +31,7 @@ Alles Wichtige steht ganz oben in **`script.js`**:
 ### 📸 Eigene Fotos
 
 1. Foto in den Ordner `images/` legen, z. B. `images/tag2.jpg` (am besten JPG, max. ~1600 px breit, damit es schnell lädt).
-2. In `script.js` beim passenden Tag `image: 'images/tag2.jpg'` eintragen (bei Tag 2, 8, 12, 20 und 24 ist das schon vorbereitet).
+2. In `script.js` beim passenden Tag in `reward` die Zeile `image: 'images/tag2.jpg',` ergänzen (aktuell nutzt kein Türchen ein Foto).
 3. Fehlt ein Bild, wird es einfach ausgeblendet – es erscheint also nie ein kaputtes Bild.
 
 ⚠️ Dateinamen sind auf GitHub Pages **case-sensitive**: `Tag2.JPG` ≠ `tag2.jpg`.
