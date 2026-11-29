@@ -10,7 +10,7 @@ const SETTINGS = {
   intro:
     'Auch wenn uns gerade viele Kilometer trennen, sollst du jeden Tag im Advent ein Stückchen von mir bei dir haben. ' +
     'Ich habe dir 24 kleine Türchen gebaut – hinter jedem wartet ein Mini-Spiel. ' +
-    'Gewinnst du, schaltest du eine Botschaft, ein Foto oder einen Gutschein von mir frei. ' +
+    'Gewinnst du, schaltest du eine kleine Liebesbotschaft von mir frei. ' +
     'Jeden Tag darfst du ein neues öffnen. Viel Spaß, ich hab dich lieb! ❤️',
   musicFile: null,                // ← optional z. B. 'audio/musik.mp3' – sonst spielt eine sanfte Spieluhr
 };
@@ -50,7 +50,6 @@ const DAYS = [
     reward: {
       title: 'Ein kleines Geheimnis 🤫',
       text: 'Ich denke viel öfter an dich, als du glaubst. Zum Beispiel genau jetzt.',
-      voucher: { label: 'Deine Mission', title: 'Kakao-Moment ☕', detail: 'Mach dir heute einen heißen Kakao mit Sahne, kuschel dich in eine Decke und genieß ihn ganz in Ruhe. Das ist ein Befehl! 😌' },
     },
   },
   {
@@ -66,9 +65,8 @@ const DAYS = [
       ],
     },
     reward: {
-      title: 'Klug UND wunderschön',
-      text: 'Du hast es echt drauf! Als Belohnung gibt’s:',
-      voucher: { title: 'Ein Wunsch frei 🌟', detail: 'Du darfst dir eine Sache von mir wünschen – egal was (na ja, fast 😏).' },
+      title: 'Quiz-Queen 👑',
+      text: 'Klug UND wunderschön – wie unfair ist das bitte für den Rest der Welt? 😍',
     },
   },
   {
@@ -86,8 +84,7 @@ const DAYS = [
     game: { type: 'scramble', word: 'KUSCHELN', hint: 'Das machen wir an kalten Abenden am allerliebsten.' },
     reward: {
       title: 'Richtig geraten 🥰',
-      text: 'Kuscheln ist gerade etwas schwierig – deshalb bekommst du einen Ersatz:',
-      voucher: { label: 'Deine Mission', title: 'Kuschel-Abend deluxe 🛋️', detail: 'Decke, Tee, Kerzen und deine Lieblingsserie. Stell dir einfach vor, ich sitz daneben und klau dir die Snacks.' },
+      text: 'Stell dir vor, ich nehme dich jetzt ganz fest in den Arm. Spürst du’s? Genau so lange halte ich dich fest. 🤗',
     },
   },
   {
@@ -106,7 +103,6 @@ const DAYS = [
     reward: {
       title: 'Du triffst jeden Ton',
       text: 'Du bist die schönste Melodie in meinem Leben. 🎶',
-      voucher: { label: 'Deine Mission', title: 'Tanz-Alarm 💃', detail: 'Dreh heute dein Lieblingslied richtig laut auf und tanz durchs Zimmer, als würde keiner zuschauen.' },
     },
   },
   {
@@ -123,9 +119,8 @@ const DAYS = [
     intro: 'Errate das Wort Buchstabe für Buchstabe, bevor der Schneemann schmilzt!',
     game: { type: 'wordguess', word: 'MISTELZWEIG', hint: 'Darunter wird geküsst 💋', maxMistakes: 6 },
     reward: {
-      title: 'Kussalarm!',
-      text: 'Die sammle ich schon mal für dich, bis wir uns wiedersehen:',
-      voucher: { title: '10 Küsse 💋', detail: 'Einlösbar beim nächsten Wiedersehen – auch ohne Mistelzweig. Ich zähle mit!' },
+      title: 'Kussalarm! 💋',
+      text: 'Ich schicke dir gerade 10 Küsse über alle Kilometer hinweg. Fang sie auf! 💋💋💋',
     },
   },
   {
@@ -135,7 +130,6 @@ const DAYS = [
     reward: {
       title: 'Sicher angekommen',
       text: 'Mit dir würde ich jede Schlittenfahrt wagen – egal wie steil der Berg ist. 🛷',
-      voucher: { label: 'Deine Mission', title: 'Lach-Mission 😂', detail: 'Schau dir heute lustige Videos an, bis du laut lachen musst. Dein Lachen ist nämlich das Schönste, was es gibt.' },
     },
   },
   {
@@ -165,8 +159,7 @@ const DAYS = [
     game: { type: 'whack', item: '🦌', bad: '🪨', goal: 12, time: 25 },
     reward: {
       title: 'Rentier-Profi',
-      text: 'Für so viel Einsatz hast du dir das hier verdient:',
-      voucher: { label: 'Deine Mission', title: 'Ausschlafen deluxe 🥐', detail: 'Gönn dir am Wochenende ein richtig gemütliches Frühstück im Bett – mit allem, worauf du Lust hast.' },
+      text: 'So schnell wie du warst – die Rentiere wollen dich jetzt alle als Chefin vom Schlitten. 🦌👑',
     },
   },
   {
@@ -176,7 +169,6 @@ const DAYS = [
     reward: {
       title: 'Halbzeit! 🎉',
       text: 'Schon mehr als die Hälfte geschafft. Und ich bin jeden einzelnen Tag ein bisschen verliebter in dich.',
-      voucher: { title: 'Halbzeit-Naschen 🍫', detail: 'Kauf dir heute deine Lieblingssüßigkeit – die geht auf mich! Schick mir einfach den Kassenbon. 😄' },
     },
   },
   {
@@ -194,8 +186,7 @@ const DAYS = [
     game: { type: 'stack', goal: 7 },
     reward: {
       title: 'Hoch hinaus!',
-      text: 'So ein stabiler Turm – fast so stabil wie wir zwei. Dafür gibt’s:',
-      voucher: { label: 'Deine Mission', title: 'Naschen erlaubt 🍪', detail: 'Heute darfst du so viele Plätzchen essen, wie du willst. Kalorien zählen im Advent nicht – wissenschaftlich bewiesen.' },
+      text: 'So ein stabiler Turm – fast so stabil wie wir zwei. 🎁',
     },
   },
   {
@@ -222,7 +213,6 @@ const DAYS = [
     reward: {
       title: 'Abgehoben!',
       text: 'Mit dir fühlt sich jeder Tag an wie fliegen. 🦌✨',
-      voucher: { label: 'Deine Mission', title: 'Himmels-Mission 🌠', detail: 'Schau heute Abend kurz aus dem Fenster in den Himmel. Irgendwo da oben schickt dir gerade jemand einen Kuss.' },
     },
   },
   {
@@ -231,8 +221,7 @@ const DAYS = [
     game: { type: 'scramble', word: 'ZIMTSTERN', hint: 'Duftet nach Weihnachten und hat fünf Zacken.' },
     reward: {
       title: 'Lecker!',
-      text: 'Weil du so schlau bist:',
-      voucher: { label: 'Deine Mission', title: 'Punsch & Lichterglanz ✨', detail: 'Mach dir einen Glühwein oder Kinderpunsch, schalte die Lichterkette an und lass es dir richtig gut gehen.' },
+      text: 'Du riechst bestimmt gerade nach Zimt und Weihnachten. Und ich vermisse dich ein bisschen mehr als sonst. ⭐',
     },
   },
   {
@@ -242,7 +231,6 @@ const DAYS = [
     reward: {
       title: 'Mein schönster Stern',
       text: 'Du hast alle Sterne gefangen – dabei bist du der hellste von allen. 🌟',
-      voucher: { label: 'Deine Mission', title: 'Spiegel-Mission 🪞', detail: 'Stell dich vor den Spiegel und sag laut: „Ich bin wunderschön.“ Stimmt nämlich.' },
     },
   },
   {
@@ -261,7 +249,6 @@ const DAYS = [
     reward: {
       title: 'Schneeflöckchen',
       text: 'Jede Schneeflocke ist einzigartig – genau wie du.',
-      voucher: { label: 'Deine Mission', title: 'Schneeflocken-Spaziergang ❄️', detail: 'Dreh heute eine kleine Runde an der frischen Luft. Die schönste Schneeflocke (oder der schönste Regentropfen 😅) ist von mir.' },
     },
   },
   {
@@ -280,7 +267,6 @@ const DAYS = [
     reward: {
       title: 'Frohe Weihnachten, mein Herz 🎄',
       text: '24 Türchen sind geschafft – aber meine Liebe zu dir hat kein letztes Türchen.\nKein Weg ist mir zu weit für dich. Danke für jedes Lachen, jedes Telefonat und jede Nachricht. Du bist mein schönstes Geschenk.',
-      voucher: { title: 'Unser Wiedersehen ✈️', detail: 'Der allerwichtigste Gutschein: ganz viele Umarmungen, Küsse und endlich unser erstes gemeinsames Foto.' },
     },
   },
 ];
